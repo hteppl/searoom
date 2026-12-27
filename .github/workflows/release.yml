@@ -1,0 +1,59 @@
+# Push a tag such as v0.2.0, and this tests the app, builds a DMG for each processor type
+# and publishes them as a GitHub release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        # Apple silicon and Intel. A DMG works on the processor type it was built on.
+        runner: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the tag is the version of the app
+        run: |
+          grep -qF "static let version = \"${GITHUB_REF_NAME#v}\"" Sources/Searoom/Core/Model/Config.swift || {
+            echo "::error::The tag is $GITHUB_REF_NAME, but AppInfo.version in Config.swift is different"
+            exit 1
+          }
+      - name: Test
+        run: packaging/test.sh
+      - name: Build
+        run: packaging/build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.runner }}
+          path: dist/*.dmg
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # The release is already there when it was made on the website, or when this job runs again.
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.dmg --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.dmg --verify-tag --generate-notes
+          fi
