@@ -14,13 +14,8 @@
   <img src="https://img.shields.io/badge/macOS-13%2B-1d1d1f?logo=apple&logoColor=white" alt="macOS 13 or later">
   <img src="https://img.shields.io/badge/Apple%20silicon%20%7C%20Intel-1d1d1f" alt="Apple silicon and Intel">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1b7a37" alt="MIT license"></a>
-</p>
-
-<p align="center">
   <img src="https://img.shields.io/badge/Swift-6-f05138?logo=swift&logoColor=white" alt="Swift 6">
   <img src="https://img.shields.io/badge/UI-SwiftUI%20%2B%20AppKit-0068d9" alt="SwiftUI and AppKit">
-  <img src="https://img.shields.io/badge/dependencies-none-1b7a37" alt="No dependencies">
-  <img src="https://img.shields.io/badge/usage%20data-none%20sent-1b7a37" alt="Sends no usage data">
 </p>
 
 <p align="center">
