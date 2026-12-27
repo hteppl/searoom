@@ -1,6 +1,43 @@
-# Searoom
+<p align="center">
+  <img src=".github/assets/icon.webp" width="160" alt="Searoom icon">
+</p>
 
-A macOS menu bar app that shows what fills your disk, what is safe to delete, and why.
+<h1 align="center">Searoom</h1>
+
+<p align="center">
+  A macOS menu bar app that shows what fills your disk,<br>what is safe to delete, and why.
+</p>
+
+<p align="center">
+  <a href="https://github.com/hteppl/searoom/releases/latest"><img src="https://img.shields.io/github/v/release/hteppl/searoom?label=version&color=0068d9" alt="Latest release"></a>
+  <a href="https://github.com/hteppl/searoom/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/hteppl/searoom/release.yml?label=build&event=push" alt="Build status"></a>
+  <img src="https://img.shields.io/badge/macOS-13%2B-1d1d1f?logo=apple&logoColor=white" alt="macOS 13 or later">
+  <img src="https://img.shields.io/badge/Apple%20silicon%20%7C%20Intel-1d1d1f" alt="Apple silicon and Intel">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1b7a37" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Swift-6-f05138?logo=swift&logoColor=white" alt="Swift 6">
+  <img src="https://img.shields.io/badge/UI-SwiftUI%20%2B%20AppKit-0068d9" alt="SwiftUI and AppKit">
+  <img src="https://img.shields.io/badge/dependencies-none-1b7a37" alt="No dependencies">
+  <img src="https://img.shields.io/badge/usage%20data-none%20sent-1b7a37" alt="Sends no usage data">
+</p>
+
+<p align="center">
+  <a href="https://github.com/hteppl/searoom/releases/latest"><b>Download</b></a> ·
+  <a href="#what-it-checks">What it checks</a> ·
+  <a href="#safety-rules">Safety rules</a> ·
+  <a href="#build-from-source">Build from source</a>
+</p>
+
+<p align="center">
+  <img src=".github/assets/window.webp" width="49%" alt="Main window: disk usage and caches that are safe to delete">
+  <img src=".github/assets/evidence.webp" width="49%" alt="An old project with the reasons for and against deleting it">
+  <img src=".github/assets/panel.webp" width="49%" alt="Panel in the menu bar">
+  <img src=".github/assets/confirm.webp" width="49%" alt="Confirmation that lists everything that will be deleted">
+</p>
+
+<p align="center"><sub>The screenshots show example data.</sub></p>
 
 Cleaning tools usually stop at caches. Searoom also looks at the context: is this old project fully on GitHub, did a coding agent leave a forgotten worktree here, was this Docker image downloaded, or built on this Mac and stored nowhere else.
 
@@ -53,6 +90,17 @@ Requires macOS 13 or later. Releases have two DMGs: `arm64` for Apple silicon an
 Searoom works without extra permissions. To let it also check Desktop, Documents, Downloads and the Trash, add it to **Full Disk Access** in Privacy & Security and restart it. Access to single folders is not enough.
 
 If the switch is on but Searoom still reports no access, the permission belongs to an older build: without a developer certificate macOS treats every build as a different app. Remove Searoom from the list with the minus button and add it again.
+
+## Built with
+
+| | |
+|---|---|
+| Language | Swift 6 with strict concurrency checks |
+| Interface | SwiftUI in an AppKit shell, light and dark |
+| Build | Swift Package Manager, no Xcode project |
+| Tests | Swift Testing |
+| Releases | GitHub Actions builds a DMG for Apple silicon and for Intel |
+| Size | About 1 MB to download |
 
 ## Build from source
 
